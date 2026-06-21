@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "skin-agent"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "skin-agent-core",
+    "langchain",
+    "langchain-core",
+    "langchain-community",
+    "langchain-anthropic",
+    "langchain-huggingface",
+    "langchain-text-splitters",
+    "langchain-chroma",
+    "langgraph",
+    "sentence-transformers",
+    "chromadb",
+    "pypdf",
+    "psycopg2-binary",
+    "anthropic",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agent*"]

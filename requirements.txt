@@ -1,0 +1,34 @@
+python-multipart
+python-dotenv
+pydantic
+pymupdf
+pypdf
+
+# Helpers
+opencv-python
+numpy
+pandas
+pillow
+seaborn
+scikit-learn
+matplotlib
+opencv-python
+mlflow
+boto3
+
+# Inference
+uvicorn
+fastapi
+psycopg2-binary
+
+# LLM
+langchain
+langchain-core
+langchain-community
+langchain-anthropic
+langchain-huggingface
+langchain-text-splitters
+langchain-chroma
+langgraph
+sentence-transformers
+chromadb

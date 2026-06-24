@@ -18,13 +18,12 @@ class RecommendNode:
             ("system", SYSTEM_PROMPT),
             ("human", "Detected condition: {disease}\nConfidence: {confidence}%{context_block}\nProvide recommendations."),
         ])
-        
-        self.chain  = self.prompt | self.llm
+        self.chain = self.prompt | self.llm
 
     def run(self, state: AgentState) -> AgentState:
+        context_block = f"\n\nMedical reference:\n{state['rag_context']}" if state.get("rag_context") else ""
         confidence = state.get("confidence")
         confidence_str = f"{confidence*100:.1f}" if confidence is not None else "N/A"
-        context_block  = f"\n\nMedical reference:\n{state['rag_context']}" if state.get("rag_context") else ""
 
         result: RecommendationSchema = self.chain.invoke({
             "disease":       state.get("disease", "Unknown"),
@@ -32,4 +31,4 @@ class RecommendNode:
             "context_block": context_block,
         })
 
-        return {**state, "recommendation": result.model_dump()}
+        return {**state, "recommendation": result.model_dump(), "image_path": None, "image_bytes": b""}

@@ -16,14 +16,22 @@ class VisionConfig:
     api_url: str
     conf_threshold: int
 
+def use_latest(old, new):
+    return new if new != b"" else old
+
 class AgentState(TypedDict):
-    image_path:     str
+    image_path:     Optional[str] 
+    image_bytes:    Annotated[Optional[bytes], use_latest]
     disease:        Optional[str]
     confidence:     Optional[float]
     needs_review:   Optional[bool]
     log_id:         Optional[int]
     rag_context:    Optional[str]
     recommendation: Optional[dict]
+    
+    messages:       list  
+    is_followup:    bool
+    reply:          Optional[str]
     
 @dataclass(frozen=True)
 class RagConfig:

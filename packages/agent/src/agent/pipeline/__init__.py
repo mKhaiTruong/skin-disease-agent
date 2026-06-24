@@ -15,13 +15,14 @@ class SkinDiseaseAgentPipeline:
         self._prep()
 
     def _prep(self):
-        config_manager = ConfigurationManager()
-        recommend_node = RecommendNode()
-        rag_node       = RagNode(config=config_manager.get_rag_config())
-        vision_config  = config_manager.get_vision_config()
-        pred_logger    = PredictionLogger(config_manager.get_postgres_config())
-        vision_node    = VisionNode(config=vision_config, pred_logger=pred_logger)
-        self.app       = build_graph(vision_node, rag_node, recommend_node)
+        config_manager  = ConfigurationManager()
+        recommend_node  = RecommendNode()
+        rag_node        = RagNode(config=config_manager.get_rag_config())
+        vision_config   = config_manager.get_vision_config()
+        pred_logger     = PredictionLogger(config_manager.get_postgres_config())
+        vision_node     = VisionNode(config=vision_config, pred_logger=pred_logger)
+        followup_node   = FollowupNode()
+        self.app        = build_graph(vision_node, rag_node, recommend_node, followup_node)
 
     def run(self, image_path: str) -> tuple[dict, str]:
         thread_id = str(uuid.uuid4())

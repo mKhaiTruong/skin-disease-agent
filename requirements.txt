@@ -28,6 +28,7 @@ langchain-community
 langchain-anthropic
 langchain-huggingface
 langchain-text-splitters
+langchain_google_genai
 langchain-chroma
 langgraph
 sentence-transformers

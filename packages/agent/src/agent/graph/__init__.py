@@ -24,23 +24,28 @@ def hitl_node_run(state: AgentState) -> AgentState:
 def route_after_vision(state: AgentState) -> str:
     return "hitl_review" if state.get("needs_review") else "rag"
 
-def build_graph(vision_node: VisionNode, rag_node: RagNode, recommend_node: RecommendNode):
+def build_graph(vision_node, rag_node, recommend_node, followup_node):
     graph = StateGraph(AgentState)
-    
-    # Add nodes
-    graph.add_node("vision", vision_node.run)
-    graph.add_node("rag", rag_node.run)
+
+    graph.add_node("vision",   vision_node.run)
+    graph.add_node("rag",      rag_node.run)
     graph.add_node("recommend", recommend_node.run)
     graph.add_node("hitl_review", hitl_node_run)
-    
-    # Add edges
-    graph.set_entry_point("vision")
+    graph.add_node("followup", followup_node.run)
+
+    # Entry routing
+    graph.add_conditional_edges(START, 
+        lambda s: "followup" if s.get("is_followup") else "vision",
+        {"vision": "vision", "followup": "followup"}
+    )
+
     graph.add_conditional_edges("vision", route_after_vision, {
         "rag": "rag",
         "hitl_review": "hitl_review",
     })
-    graph.add_edge("rag", "recommend")
-    graph.add_edge("recommend", END)
+    graph.add_edge("rag",         "recommend")
+    graph.add_edge("recommend",   END)
     graph.add_edge("hitl_review", "rag")
-    
+    graph.add_edge("followup",    END)
+
     return graph.compile(checkpointer=MemorySaver())

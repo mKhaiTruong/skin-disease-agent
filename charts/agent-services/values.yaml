@@ -1,0 +1,11 @@
+image:
+  repository: agent-service
+  tag: dev
+  pullPolicy: Never
+
+replicaCount: 1
+
+service:
+  port: 8080
+
+secretName: agent-secrets

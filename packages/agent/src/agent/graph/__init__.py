@@ -1,4 +1,4 @@
-from langgraph.graph import StateGraph, END
+from langgraph.graph import StateGraph, START, END
 from langgraph.types import interrupt
 from langgraph.checkpoint.memory import MemorySaver
 
@@ -6,6 +6,8 @@ from agent import AgentState
 from agent.nodes.rag_node import RagNode
 from agent.nodes.vision_node import VisionNode
 from agent.nodes.recommendation_node import RecommendNode
+from agent.nodes.followup_node import FollowupNode
+
 
 def hitl_node_run(state: AgentState) -> AgentState:
     decision = interrupt({
@@ -24,7 +26,11 @@ def hitl_node_run(state: AgentState) -> AgentState:
 def route_after_vision(state: AgentState) -> str:
     return "hitl_review" if state.get("needs_review") else "rag"
 
-def build_graph(vision_node, rag_node, recommend_node, followup_node):
+def build_graph(
+        vision_node: VisionNode, 
+        rag_node: RagNode, 
+        recommend_node: RecommendNode, 
+        followup_node: FollowupNode,):
     graph = StateGraph(AgentState)
 
     graph.add_node("vision",   vision_node.run)

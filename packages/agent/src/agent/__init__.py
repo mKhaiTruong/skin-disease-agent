@@ -2,6 +2,7 @@ from pathlib import Path
 from dataclasses import dataclass
 from typing import Annotated, TypedDict, Optional
 from pydantic import BaseModel, Field
+from langgraph.graph.message import add_messages
 
 @dataclass(frozen=True)
 class PostgresConfig:
@@ -29,7 +30,7 @@ class AgentState(TypedDict):
     rag_context:    Optional[str]
     recommendation: Optional[dict]
     
-    messages:       list  
+    messages:       Annotated[list, add_messages]
     is_followup:    bool
     reply:          Optional[str]
     

@@ -1,15 +1,19 @@
+from dotenv import load_dotenv
+load_dotenv()
 from langchain_chroma import Chroma
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 from core.logger import logger
 from agent import RagConfig, AgentState
 
+
 class RagNode:
     def __init__(self, config: RagConfig):
         self.config = config
-        embedding   = HuggingFaceEmbeddings(model_name=config.embedding_model)
-        vectorstore = Chroma(persist_directory=str(config.chroma_dir), embedding_function=embedding)
-        self.retriever = vectorstore.as_retriever(search_kwargs={"k": config.top_k})
+        embedding = GoogleGenerativeAIEmbeddings(model=config.embedding_model)
+        
+        self.vectorstore = Chroma(persist_directory=str(config.chroma_dir), embedding_function=embedding)
+        self.retriever = self.vectorstore.as_retriever(search_kwargs={"k": config.top_k})
 
     def run(self, state: AgentState) -> AgentState:
         disease = state.get("disease")
